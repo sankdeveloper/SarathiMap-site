@@ -57,6 +57,11 @@ limit. The generated `site/assets/downloads/` directory is ignored by Git and is
 populated by the deployment workflow. Public releases retain older builds. Replaying
 an older Android build cannot replace a newer build as the public latest release.
 
+The manual **Import verified signed APK** workflow is available for migration or
+recovery. It accepts a temporary GitHub asset URL and previously verified metadata,
+checks the downloaded file and signing certificate, then publishes and deploys it.
+It does not require or store a credential for the private Android repository.
+
 When previewing locally, the APK and metadata paths are populated only if you first
 download a public release into `site/assets/downloads/`. The page's alternative
 download link works without a local APK file.
