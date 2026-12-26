@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0c1414" />
+    <meta
+      name="description"
+      content="Sarathi Map is a privacy-first, AI-integrated Android map. No account, no ads, on-device speech in English and 22 Indic languages, and cloud AI only when you choose."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Sarathi Map — Privacy First. AI Integrated."
+    />
+    <meta
+      property="og:description"
+      content="Your journey. Your data. Your rules. Meet the Android navigation app built around privacy and choice."
+    />
+    <meta
+      property="og:url"
+      content="https://sankdeveloper.github.io/SarathiMap-site/"
+    />
+    <meta
+      property="og:image"
+      content="https://sankdeveloper.github.io/SarathiMap-site/assets/sarathi-icon.png"
+    />
+    <meta name="twitter:card" content="summary" />
+    <link
+      rel="canonical"
+      href="https://sankdeveloper.github.io/SarathiMap-site/"
+    />
+    <link rel="icon" href="assets/sarathi-icon.png" type="image/png" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+    <title>Sarathi Map — Privacy First. AI Integrated.</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <svg
+      class="icon-definitions"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <symbol id="arrow" viewBox="0 0 24 24">
+          <path d="M5 12h14m-6-6 6 6-6 6" />
+        </symbol>
+        <symbol id="shield" viewBox="0 0 24 24">
+          <path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z" />
+          <path d="m8 12 3 3 5-6" />
+        </symbol>
+        <symbol id="mic" viewBox="0 0 24 24">
+          <rect x="9" y="3" width="6" height="12" rx="3" />
+          <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8" />
+        </symbol>
+        <symbol id="route" viewBox="0 0 24 24">
+          <circle cx="6" cy="5" r="2" />
+          <circle cx="18" cy="19" r="2" />
+          <path d="M6 7v8a4 4 0 0 0 8 0V9a4 4 0 0 1 8 0v3" />
+        </symbol>
+        <symbol id="check" viewBox="0 0 24 24">
+          <path d="m5 12 4 4L19 6" />
+        </symbol>
+        <symbol id="car" viewBox="0 0 24 24">
+          <path d="m4 10 2-6h12l2 6M3 10h18v8H3zM5 18v3m14-3v3M6 14h2m8 0h2" />
+        </symbol>
+        <symbol id="globe" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <ellipse cx="12" cy="12" rx="4" ry="9" />
+          <path d="M3 12h18" />
+        </symbol>
+        <symbol id="download" viewBox="0 0 24 24">
+          <path d="M12 3v12m-5-5 5 5 5-5M4 15v6h16v-6" />
+        </symbol>
+        <symbol id="plus" viewBox="0 0 24 24">
+          <path d="M12 5v14M5 12h14" />
+        </symbol>
+        <symbol id="external" viewBox="0 0 24 24">
+          <path d="M14 4h6v6m0-6L10 14M10 4H4v16h16v-6" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="./" aria-label="Sarathi Map home"
+          ><img
+            src="assets/sarathi-icon.png"
+            width="40"
+            height="40"
+            alt=""
+          /><span>Sarathi<span class="brand-light"> Map</span></span></a
+        >
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="navigation"
+        >
+          Menu <span aria-hidden="true">☰</span>
+        </button>
+        <nav id="navigation" class="navigation" aria-label="Main navigation">
+          <a href="#why-sarathi">Why Sarathi</a><a href="#your-ai">Your AI</a
+          ><a href="#compare">Compare</a>
+          <a class="button button-small" href="#get-sarathi"
+            >Get Sarathi <svg class="icon"><use href="#arrow" /></svg
+          ></a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero shell" aria-labelledby="hero-heading">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="status-dot"></span> PRIVACY FIRST. AI INTEGRATED.
+          </p>
+          <h1 id="hero-heading">
+            Your journey.<br />Your data.<br /><span>Your rules.</span>
+          </h1>
+          <p class="hero-description">
+            A map that gets you there.<br />An assistant that puts you in
+            control.
+          </p>
+          <p class="hero-detail">
+            Meet Sarathi Map: Android navigation with no account, no ads,
+            on-device voice, and cloud AI only when you choose.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#get-sarathi"
+              >Explore the Android app
+              <svg class="icon"><use href="#arrow" /></svg></a
+            ><a class="text-link" href="#compare"
+              >Why switch from Google Maps? <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <p class="hero-footnote">
+            <svg class="icon"><use href="#shield" /></svg> No sign-up. No ad
+            profile. Just your next turn.
+          </p>
+        </div>
+        <div class="hero-visual">
+          <svg
+            class="road-art"
+            viewBox="0 0 650 700"
+            fill="none"
+            aria-hidden="true"
+          >
+            <g stroke="#273737" stroke-width="1">
+              <path
+                d="M-40 140 200 240 480 70 690 180M-40 240 240 350 590 140M-40 420 170 500 640 260M70 690 250 570 690 680M0 70 130 30 650 380M100-10 300 170 110 600M300-10 470 210 330 700M610-10 550 340 650 600"
+              />
+              <path
+                d="m-10 520 230-190 240 80 200-50M-20 590l260-200 240 70 180-40"
+              />
+            </g>
+            <path
+              d="m20 700 190-180-30-100 180-110 30-140L600 20"
+              stroke="#b8f268"
+              stroke-opacity=".18"
+              stroke-width="3"
+              stroke-dasharray="5 9"
+            />
+            <circle
+              cx="387"
+              cy="167"
+              r="90"
+              stroke="#b8f268"
+              stroke-opacity=".12"
+            />
+            <circle
+              cx="387"
+              cy="167"
+              r="130"
+              stroke="#b8f268"
+              stroke-opacity=".08"
+            />
+          </svg>
+          <div class="floating-note privacy-note">
+            <span class="note-icon"
+              ><svg class="icon"><use href="#shield" /></svg></span
+            ><span
+              ><strong>Privacy is the default.</strong
+              ><small>Cloud AI starts switched off.</small></span
+            >
+          </div>
+          <div class="phone-frame">
+            <img
+              src="assets/route-preview.png"
+              width="1080"
+              height="2400"
+              alt="Actual Sarathi Map screen showing a simulated route preview to Pune Railway Station, with distance, arrival time and a Start navigation button."
+              fetchpriority="high"
+            />
+          </div>
+          <div class="floating-note voice-note">
+            <span class="note-icon"
+              ><svg class="icon"><use href="#mic" /></svg></span
+            ><span
+              ><strong>“Hey Sarathi.”</strong
+              ><small>Your voice. Your language.</small></span
+            >
+            <div class="wave" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+          <span class="visual-caption"
+            >Actual app screen · simulation mode</span
+          >
+        </div>
+      </section>
+
+      <div class="proof-strip">
+        <div class="shell proof-inner">
+          <span
+            ><svg class="icon"><use href="#shield" /></svg> No ads or
+            analytics</span
+          ><span
+            ><svg class="icon"><use href="#mic" /></svg> English + 22 Indic
+            languages</span
+          ><span
+            ><svg class="icon"><use href="#globe" /></svg> OpenStreetMap
+            data</span
+          ><span
+            ><svg class="icon"><use href="#car" /></svg> Built for Android</span
+          >
+        </div>
+      </div>
+
+      <section
+        id="why-sarathi"
+        class="section shell"
+        aria-labelledby="why-heading"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">01 / A DIFFERENT DIRECTION</p>
+            <h2 id="why-heading">More control.<br />Less digital baggage.</h2>
+          </div>
+          <p>
+            Your navigation app knows where you want to go.<br />Choose one
+            built to respect that.
+          </p>
+        </div>
+        <div class="benefit-grid">
+          <article class="benefit">
+            <div class="benefit-top">
+              <svg class="feature-icon"><use href="#shield" /></svg
+              ><span>01</span>
+            </div>
+            <h3>Your places stay yours.</h3>
+            <p>
+              Saved places, recent destinations, settings and downloaded maps
+              live on your phone. No Sarathi account. No server-side user
+              profile.
+            </p>
+            <span class="benefit-label">PRIVATE BY DESIGN</span>
+          </article>
+          <article class="benefit">
+            <div class="benefit-top">
+              <svg class="feature-icon"><use href="#mic" /></svg><span>02</span>
+            </div>
+            <h3>Speak. Keep it local.</h3>
+            <p>
+              Download a language pack once, then use on-device speech
+              recognition in English or one of 22 Indic languages. Microphone
+              audio stays on your device.
+            </p>
+            <span class="benefit-label">VOICE WITHOUT THE UPLOAD</span>
+          </article>
+          <article class="benefit">
+            <div class="benefit-top">
+              <svg class="feature-icon"><use href="#route" /></svg
+              ><span>03</span>
+            </div>
+            <h3>AI on your terms.</h3>
+            <p>
+              Use local map commands without an API key. For more complex
+              requests, choose to connect Gemini, an OpenAI-compatible provider
+              or OpenRouter.
+            </p>
+            <span class="benefit-label">YOU CHOOSE THE PROVIDER</span>
+          </article>
+        </div>
+        <p class="context-note">
+          <svg class="icon"><use href="#globe" /></svg
+          ><span
+            >Privacy first means being clear: online map tiles, search and new
+            route requests still reach their providers. Optional cloud AI
+            receives submitted text and limited trip context.
+            <a href="privacy.html"
+              >See what goes where <span aria-hidden="true">↗</span></a
+            ></span
+          >
+        </p>
+      </section>
+
+      <section id="your-ai" class="ai-section" aria-labelledby="ai-heading">
+        <div class="shell ai-layout">
+          <div>
+            <p class="eyebrow">02 / A CO-DRIVER, ON YOUR TERMS</p>
+            <h2 id="ai-heading">Intelligence.<br />With an off switch.</h2>
+            <p class="section-description">
+              Get help with the journey without making cloud AI a condition of
+              using your map.
+            </p>
+            <ul class="check-list">
+              <li>
+                <svg class="icon"><use href="#check" /></svg> Local controls
+                need no cloud key
+              </li>
+              <li>
+                <svg class="icon"><use href="#check" /></svg> Navigation works
+                with cloud AI disabled
+              </li>
+              <li>
+                <svg class="icon"><use href="#check" /></svg> Review a route
+                before starting guidance
+              </li>
+              <li>
+                <svg class="icon"><use href="#check" /></svg> API keys encrypted
+                on your device
+              </li>
+            </ul>
+            <a class="text-link" href="privacy.html#cloud-ai"
+              >Understand your AI choices <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <div class="ai-explainer">
+            <div class="explainer-top">
+              <span class="eyebrow">FOLLOW YOUR DATA</span
+              ><span class="live-badge">Interactive guide</span>
+            </div>
+            <div
+              class="mode-tabs"
+              role="tablist"
+              aria-label="AI processing mode"
+            >
+              <button
+                type="button"
+                role="tab"
+                id="local-tab"
+                aria-controls="local-panel"
+                aria-selected="true"
+                tabindex="0"
+              >
+                Local commands</button
+              ><button
+                type="button"
+                role="tab"
+                id="cloud-tab"
+                aria-controls="cloud-panel"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Optional cloud AI
+              </button>
+            </div>
+            <div
+              id="local-panel"
+              class="mode-panel"
+              role="tabpanel"
+              aria-labelledby="local-tab"
+              tabindex="0"
+            >
+              <div class="command-bubble">“Switch to night mode.”</div>
+              <div class="data-flow">
+                <span class="flow-node"
+                  ><svg class="icon"><use href="#mic" /></svg>Your voice</span
+                ><span class="flow-line" aria-hidden="true"></span
+                ><span class="flow-node flow-node-active"
+                  ><svg class="icon"><use href="#shield" /></svg>Your
+                  device</span
+                >
+              </div>
+              <div class="processing-label">
+                <span class="status-dot"></span> UNDERSTOOD ON DEVICE
+              </div>
+              <h3>A small request. A local answer.</h3>
+              <p>
+                Speech recognition and supported map controls run on your phone.
+                No cloud AI key is needed. The app may still fetch online maps
+                and routing data.
+              </p>
+            </div>
+            <div
+              id="cloud-panel"
+              class="mode-panel"
+              role="tabpanel"
+              aria-labelledby="cloud-tab"
+              tabindex="0"
+              hidden
+            >
+              <div class="command-bubble">
+                “Tell me about that nearby place.”
+              </div>
+              <div class="data-flow">
+                <span class="flow-node"
+                  ><svg class="icon"><use href="#mic" /></svg>Local speech</span
+                ><span class="flow-line" aria-hidden="true"></span
+                ><span class="flow-node flow-node-active"
+                  ><svg class="icon"><use href="#globe" /></svg>Chosen
+                  provider</span
+                >
+              </div>
+              <div class="processing-label cloud-label">
+                <span class="status-dot"></span> ONLY IF YOU ENABLE CLOUD AI
+              </div>
+              <h3>Your choice to connect.</h3>
+              <p>
+                Submitted text and limited map or trip context can go to your
+                configured AI provider. Microphone audio stays on device. Your
+                provider's terms apply.
+              </p>
+            </div>
+            <p class="explainer-caption">
+              An explanation of app behavior. This page does not record audio or
+              make AI requests.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section shell" aria-labelledby="road-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">03 / MADE FOR THE JOURNEY</p>
+            <h2 id="road-heading">A better kind<br />of road companion.</h2>
+          </div>
+          <p>
+            Thoughtful navigation, useful details,<br />and room to make it
+            yours.
+          </p>
+        </div>
+        <div class="screenshot-grid">
+          <figure>
+            <div class="screenshot-wrap">
+              <img
+                src="assets/trip-planning.png"
+                alt="Sarathi Map route preview with distance, arrival time and fuel estimate."
+                width="1080"
+                height="1920"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span class="eyebrow">PLAN WITH CONTEXT</span>
+              <h3>Know the trip before you go.</h3>
+              <p>
+                Preview routes, compare alternatives, and see estimated fuel use
+                before starting guidance.
+              </p>
+            </figcaption>
+          </figure>
+          <figure>
+            <div class="screenshot-wrap">
+              <img
+                src="assets/turn-by-turn.png"
+                alt="Sarathi Map fullscreen turn-by-turn guidance in simulation mode."
+                width="1080"
+                height="1920"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span class="eyebrow">KEEP THE ROAD IN FOCUS</span>
+              <h3>Clear turns. Less clutter.</h3>
+              <p>
+                2D and 3D maps, fullscreen guidance and optional nearby-place
+                announcements.
+              </p>
+            </figcaption>
+          </figure>
+          <figure>
+            <div class="screenshot-wrap">
+              <img
+                src="assets/personalization.png"
+                alt="Sarathi Map preferences for personalizing navigation and appearance."
+                width="1080"
+                height="1920"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span class="eyebrow">YOUR WAY TO NAVIGATE</span>
+              <h3>Make the map feel like yours.</h3>
+              <p>
+                Choose map details, themes, vehicle markers and voice
+                preferences to suit your drive.
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+        <p class="gallery-note">
+          Real app screenshots from simulated journeys. Map data © OpenStreetMap
+          contributors.
+        </p>
+        <div class="car-banner">
+          <svg class="feature-icon"><use href="#car" /></svg>
+          <div>
+            <h3>Your phone. Your dashboard.</h3>
+            <p>
+              Android Auto integration and Sarathi Projection for compatible
+              Android head units.
+            </p>
+            <small
+              >Real-car Android Auto use requires an approved installation
+              route. GitHub APK sideloading alone does not provide it.</small
+            >
+          </div>
+          <span class="car-tag">ANDROID 8.0+</span>
+        </div>
+      </section>
+
+      <section
+        id="compare"
+        class="comparison-section section"
+        aria-labelledby="compare-heading"
+      >
+        <div class="shell">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">04 / CHOOSE WHAT MATTERS TO YOU</p>
+              <h2 id="compare-heading">
+                Why choose Sarathi<br />over Google Maps?
+              </h2>
+            </div>
+            <p>
+              Choose Sarathi when local data, provider choice<br />and a focused
+              map matter most to you.
+            </p>
+          </div>
+          <div
+            class="comparison-scroll"
+            role="region"
+            aria-label="Sarathi Map and Google Maps comparison"
+            tabindex="0"
+          >
+            <table>
+              <caption class="sr-only">
+                A comparison of product approaches, including the current
+                offline navigation trade-off.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">What matters to you</th>
+                  <th scope="col">
+                    <span class="table-brand"
+                      ><img
+                        src="assets/sarathi-icon.png"
+                        width="26"
+                        height="26"
+                        alt=""
+                      />Sarathi Map</span
+                    >
+                  </th>
+                  <th scope="col">Google Maps</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">A private starting point</th>
+                  <td>
+                    <strong>No account, no ads or analytics.</strong> Saved
+                    places and preferences are local.
+                  </td>
+                  <td>
+                    Offers account-based personalization and Incognito mode to
+                    limit account activity.
+                    <a
+                      href="#source-1"
+                      aria-label="Google Maps privacy source 1"
+                      >[1]</a
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Control over your AI</th>
+                  <td>
+                    <strong>Local commands plus optional cloud AI.</strong>
+                    Choose Gemini, OpenAI-compatible endpoints or OpenRouter.
+                  </td>
+                  <td>
+                    Gemini is integrated into navigation. Availability depends
+                    on country and language.
+                    <a
+                      href="#source-2"
+                      aria-label="Google Gemini navigation source 2"
+                      >[2]</a
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Voice that can stay local</th>
+                  <td>
+                    <strong>On-device speech recognition.</strong> English and
+                    22 Indic languages after a one-time language download.
+                  </td>
+                  <td>
+                    Offers Gemini voice assistance while navigating. Features
+                    and language support vary.
+                    <a
+                      href="#source-2"
+                      aria-label="Google Gemini voice assistance source 2"
+                      >[2]</a
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Offline route calculation</th>
+                  <td>
+                    Download maps and save route guidance.
+                    <strong>New routes and rerouting need internet.</strong>
+                  </td>
+                  <td>
+                    Supports offline driving directions within downloaded areas.
+                    Offline traffic and alternate routes are unavailable.
+                    <a
+                      href="#source-3"
+                      aria-label="Google Maps offline navigation source 3"
+                      >[3]</a
+                    >
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="comparison-verdict">
+            <span class="verdict-mark" aria-hidden="true">↗</span>
+            <div>
+              <h3>Switch for more control over your map and AI.</h3>
+              <p>
+                Google Maps remains a strong choice for its broader mapping
+                ecosystem and offline driving directions. Sarathi is for people
+                who put local data, no ads and explicit AI choice first. Try it
+                on familiar routes and choose what works for you.
+              </p>
+            </div>
+          </div>
+          <details class="comparison-sources">
+            <summary>
+              Comparison sources &amp; notes
+              <svg class="icon"><use href="#plus" /></svg>
+            </summary>
+            <div>
+              <p>
+                Google Maps features were checked on December 26, 2026.
+                Availability can change by device, region and account. Sarathi
+                claims describe the current Android project; there is no
+                affiliation with or endorsement by Google.
+              </p>
+              <ol>
+                <li id="source-1">
+                  <a href="https://support.google.com/maps/answer/9430563?hl=en"
+                    >Google Maps Help: Incognito mode</a
+                  >
+                </li>
+                <li id="source-2">
+                  <a href="https://support.google.com/maps/answer/6041199?hl=en"
+                    >Google Maps Help: Gemini while navigating</a
+                  >
+                </li>
+                <li id="source-3">
+                  <a href="https://support.google.com/maps/answer/6291838?hl=en"
+                    >Google Maps Help: offline maps and driving directions</a
+                  >
+                </li>
+              </ol>
+              <p>
+                Sarathi's online providers still receive the requests needed to
+                serve maps, searches and routes. Local-first does not mean
+                anonymous or fully offline. See the
+                <a href="privacy.html">privacy overview</a>.
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="section shell faq-section" aria-labelledby="faq-heading">
+        <div>
+          <p class="eyebrow">GOOD TO KNOW</p>
+          <h2 id="faq-heading">A few turns<br />worth knowing.</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>
+              Is Sarathi Map completely offline?<svg class="icon">
+                <use href="#plus" />
+              </svg>
+            </summary>
+            <p>
+              No. Downloaded maps and saved route guidance are available
+              locally. New routes, rerouting, address search and uncached map
+              tiles need internet. Offline speech needs a downloaded language
+              pack.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Do I have to use cloud AI?<svg class="icon">
+                <use href="#plus" />
+              </svg>
+            </summary>
+            <p>
+              No. Cloud AI is off by default. The map, navigation and supported
+              local controls work without an AI provider key. If you enable
+              cloud AI, your chosen provider receives submitted text and limited
+              trip context, not microphone audio.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Can I use it in my car?<svg class="icon">
+                <use href="#plus" />
+              </svg>
+            </summary>
+            <p>
+              Sarathi includes Android Auto integration and its own projection
+              for compatible Android head units. Real-car Android Auto
+              navigation requires an approved installation source, such as a
+              Play testing track; installing a GitHub APK by itself does not
+              bypass Google's requirements. Apple CarPlay is not supported.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Is it available on iPhone?<svg class="icon">
+                <use href="#plus" />
+              </svg>
+            </summary>
+            <p>
+              Sarathi Map currently supports Android 8.0 and newer. An iOS app
+              is not currently available.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Where can I download the APK?<svg class="icon">
+                <use href="#plus" />
+              </svg>
+            </summary>
+            <p>
+              Release downloads are being prepared. The Android project is
+              currently private, so its GitHub release page requires repository
+              access. Public downloads will be linked here when available. No
+              Google Play listing is currently linked from this site.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section
+        id="get-sarathi"
+        class="download-section shell"
+        aria-labelledby="download-heading"
+      >
+        <div class="download-copy">
+          <p class="eyebrow">TAKE A DIFFERENT ROUTE</p>
+          <h2 id="download-heading">
+            A little less tracking.<br />A lot more <span>your way.</span>
+          </h2>
+          <p>Privacy-first, AI-integrated navigation for Android.</p>
+          <div class="download-actions">
+            <a
+              class="button"
+              href="https://github.com/sankdeveloper/SarathiMap/releases"
+              ><svg class="icon"><use href="#download" /></svg> View Android
+              releases <svg class="icon"><use href="#external" /></svg></a
+            ><a
+              class="text-link"
+              href="https://github.com/sankdeveloper/SarathiMap-site/issues"
+              >Follow the project <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <p class="download-status">
+            <span class="status-dot"></span> Preview project · Release downloads
+            are being prepared.<br /><span
+              >Current Android repository access is required to view its
+              releases.</span
+            >
+          </p>
+        </div>
+        <svg
+          class="download-route"
+          viewBox="0 0 250 300"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M20 300V190c0-50 180-20 180-85 0-35-50-45-50-80"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-dasharray="6 10"
+          />
+          <circle
+            cx="150"
+            cy="25"
+            r="12"
+            stroke="currentColor"
+            stroke-width="2"
+          />
+          <circle cx="150" cy="25" r="4" fill="currentColor" />
+        </svg>
+      </section>
+    </main>
+
+    <footer class="site-footer shell">
+      <div class="footer-top">
+        <a class="brand" href="./"
+          ><img
+            src="assets/sarathi-icon.png"
+            width="34"
+            height="34"
+            alt=""
+          /><span>Sarathi<span class="brand-light"> Map</span></span></a
+        >
+        <p>Find your way. Keep your say.</p>
+        <div class="footer-links">
+          <a href="privacy.html">Privacy</a><a href="#compare">Comparison</a
+          ><a href="https://github.com/sankdeveloper/SarathiMap-site">GitHub</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span
+          >© <span data-year>2026</span> Sarathi Map. Built with respect for
+          your journey.</span
+        ><a href="https://www.openstreetmap.org/copyright"
+          >Map data © OpenStreetMap contributors</a
+        ><span>No analytics. No third-party fonts.</span>
+      </div>
+    </footer>
+  </body>
+</html>

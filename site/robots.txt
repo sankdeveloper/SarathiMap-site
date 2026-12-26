@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sankdeveloper.github.io/SarathiMap-site/sitemap.xml

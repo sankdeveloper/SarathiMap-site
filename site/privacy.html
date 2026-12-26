@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0c1414" />
+    <meta
+      name="description"
+      content="Understand Sarathi Map's local-first design, on-device speech, online mapping providers and optional cloud AI. A plain-language guide to what goes where."
+    />
+    <link
+      rel="canonical"
+      href="https://sankdeveloper.github.io/SarathiMap-site/privacy.html"
+    />
+    <link rel="icon" href="assets/sarathi-icon.png" type="image/png" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+    <title>Privacy, in plain language — Sarathi Map</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="./" aria-label="Sarathi Map home"
+          ><img
+            src="assets/sarathi-icon.png"
+            width="40"
+            height="40"
+            alt=""
+          /><span>Sarathi<span class="brand-light"> Map</span></span></a
+        >
+        <nav aria-label="Main navigation">
+          <a class="text-link" href="./"
+            >Back to Sarathi Map <span aria-hidden="true">↗</span></a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="shell privacy-main">
+      <p class="eyebrow">YOUR DATA. YOUR CHOICES.</p>
+      <h1>Privacy,<br />in plain language.</h1>
+      <p class="privacy-intro">
+        Sarathi is built around keeping personal app data on your phone and
+        giving you an explicit choice about cloud AI. Here's what that means in
+        practice.
+      </p>
+      <div class="privacy-summary">
+        <p>
+          <strong>No account. No ads. No analytics SDK.</strong><br />Local data
+          stays local. Online requests still go to the services that answer
+          them.
+        </p>
+      </div>
+      <section aria-labelledby="local-data">
+        <h2 id="local-data">What stays on your device</h2>
+        <ul>
+          <li>
+            Saved places, recent destinations, search cache and settings are
+            stored in the app's local database.
+          </li>
+          <li>
+            Downloaded maps and saved route guidance are stored on the device.
+          </li>
+          <li>
+            Speech recognition runs on device after you download the selected
+            Shruti language model. Microphone audio is not uploaded to Sarathi
+            or cloud AI providers.
+          </li>
+          <li>Supported local map commands work without an AI provider key.</li>
+          <li>
+            AI provider keys you add are encrypted on device with Android
+            Keystore.
+          </li>
+        </ul>
+        <p>
+          Sarathi has no account system or server-side user profile. You can
+          remove local app data in the app or through Android's app storage
+          settings. Uninstalling also removes app-local data.
+        </p>
+      </section>
+      <section aria-labelledby="online-services">
+        <h2 id="online-services">When your phone connects</h2>
+        <p>
+          Sarathi is not fully offline. HTTPS protects network requests in
+          transit, but the provider handling a request can still receive
+          information needed to answer it, along with network information such
+          as your IP address.
+        </p>
+        <ul>
+          <li>
+            <strong>Map tiles:</strong> the configured map service receives
+            requests for areas you view or download. The current default style
+            is supplied by <a href="https://openfreemap.org/">OpenFreeMap</a>.
+          </li>
+          <li>
+            <strong>Place searches:</strong> the configured geocoder receives
+            search text. The current default is
+            <a href="https://photon.komoot.io/">Photon</a>.
+          </li>
+          <li>
+            <strong>Routes:</strong> the routing provider receives the origin,
+            destination and routing options. The current default is the public
+            <a href="https://valhalla1.openstreetmap.de/"
+              >Valhalla routing service</a
+            >.
+          </li>
+          <li>
+            <strong>Nearby places and stops:</strong> Overpass-compatible
+            providers receive queries about geographic areas. The current
+            configuration uses maps.vk.com's OSM Overpass endpoint, with
+            overpass-api.de as a fallback.
+          </li>
+          <li>
+            <strong>Language and AI downloads:</strong> first-time model setup
+            fetches model files from the configured model hosts. Later local
+            processing uses those downloaded files.
+          </li>
+        </ul>
+        <p>
+          Those services have their own policies and retention practices.
+          Local-first does not mean anonymous, and it does not mean no network
+          activity. New route calculation and rerouting still require internet.
+        </p>
+      </section>
+      <section id="cloud-ai" aria-labelledby="cloud-heading">
+        <h2 id="cloud-heading">Cloud AI is your choice</h2>
+        <p>
+          Cloud AI is off by default. If you enable it and add your own provider
+          key, submitted text and a limited snapshot of map or trip context may
+          be sent to your configured provider. Context can include the current
+          route, screen state and recent place announcements. Microphone audio
+          stays on your phone.
+        </p>
+        <p>
+          The app supports Gemini, OpenAI-compatible endpoints and OpenRouter.
+          Their terms apply to the requests they process. You can keep cloud AI
+          disabled and use core maps, navigation and supported local controls.
+        </p>
+        <p>
+          Android text-to-speech uses your device's installed TTS engine. Voice
+          availability and any engine-specific network behavior depend on that
+          engine and its settings. Optional wake-word detection requires
+          microphone permission and can be turned off.
+        </p>
+      </section>
+      <section aria-labelledby="website-heading">
+        <h2 id="website-heading">About this website</h2>
+        <p>
+          This product website loads its own static images, system fonts, CSS
+          and JavaScript. It does not install analytics, advertising scripts,
+          tracking pixels or third-party font libraries. It does not ask for
+          your location or microphone access and does not make AI requests.
+        </p>
+        <p>
+          The website is hosted by GitHub Pages. GitHub processes requests to
+          serve the site under its own
+          <a
+            href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+            >privacy statement</a
+          >. Following an external link takes you to that site's policies.
+        </p>
+      </section>
+      <section aria-labelledby="availability-heading">
+        <h2 id="availability-heading">Project and availability</h2>
+        <p>
+          This page describes the current Sarathi Map Android project. Public
+          APK downloads are being prepared. The Android repository is private,
+          and viewing its releases currently requires repository access. The
+          public website repository contains only website files, public branding
+          and screenshots.
+        </p>
+        <p>
+          This is a product privacy overview. The app's distribution-specific
+          privacy policy should be provided with its public release. Questions
+          or corrections can be raised in the
+          <a href="https://github.com/sankdeveloper/SarathiMap-site/issues"
+            >website repository's issues</a
+          >.
+        </p>
+        <p>Last reviewed: December 26, 2026.</p>
+      </section>
+      <a class="privacy-return" href="./">← Back to Sarathi Map</a>
+    </main>
+    <footer class="site-footer shell">
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Sarathi Map.</span
+        ><a href="https://www.openstreetmap.org/copyright"
+          >Map data © OpenStreetMap contributors</a
+        ><a href="https://github.com/sankdeveloper/SarathiMap-site"
+          >Website on GitHub</a
+        >
+      </div>
+    </footer>
+  </body>
+</html>
