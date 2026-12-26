@@ -1,0 +1,119 @@
+name: Import verified signed APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      download_url:
+        description: Temporary GitHub release-asset download URL for this APK only
+        type: string
+        required: true
+      metadata:
+        description: Verified latest.json metadata, including APK checksum and certificate digest
+        type: string
+        required: true
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: import-signed-apk
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Fetch the exact verified APK
+        id: apk
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, re, urllib.parse, urllib.request
+          event = json.loads(pathlib.Path(os.environ['GITHUB_EVENT_PATH']).read_text())
+          url = event['inputs']['download_url']
+          print('::add-mask::' + url, flush=True)
+          parsed = urllib.parse.urlsplit(url)
+          if parsed.scheme != 'https' or parsed.hostname != 'release-assets.githubusercontent.com' or parsed.username:
+              raise ValueError('Only a GitHub release-asset HTTPS URL is accepted')
+          metadata = json.loads(event['inputs']['metadata'])
+          allowed = {'build','filename','bytes','sha256','certificate_sha256','source_commit','run_number','run_attempt','published_at'}
+          if set(metadata) != allowed or metadata['filename'] != 'sarathi-map.apk':
+              raise ValueError('Unexpected public APK metadata')
+          for field in ['sha256', 'certificate_sha256']:
+              if not re.fullmatch(r'[0-9a-f]{64}', metadata[field]):
+                  raise ValueError('Invalid APK checksum or certificate digest')
+          if not all(isinstance(metadata[field], int) and metadata[field] > 0 for field in ['run_number','run_attempt','bytes']):
+              raise ValueError('Invalid source build metadata')
+          output = pathlib.Path('public-apk')
+          output.mkdir()
+          digest = hashlib.sha256()
+          size = 0
+          with urllib.request.urlopen(url, timeout=120) as source, (output/'sarathi-map.apk').open('wb') as target:
+              while chunk := source.read(1024*1024):
+                  digest.update(chunk)
+                  target.write(chunk)
+                  size += len(chunk)
+                  if size >= 900*1024*1024:
+                      raise ValueError('APK exceeds website size limit')
+          if digest.hexdigest() != metadata['sha256'] or size != metadata['bytes']:
+              raise ValueError('Downloaded APK does not match the verified source')
+          (output/'latest.json').write_text(json.dumps(metadata, indent=2)+'\n')
+          (output/'SHA256SUMS.txt').write_text(f"{metadata['sha256']}  sarathi-map.apk\n")
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as result:
+              result.write(f"tag=android-{metadata['run_number']}-{metadata['run_attempt']}\n")
+          print(f'Downloaded and verified {size:,} bytes')
+          PY
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v4
+      - name: Verify Android signing certificate
+        run: |
+          sdkmanager "build-tools;36.0.0"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs public-apk/sarathi-map.apk > certificate.txt
+          python3 - <<'PY'
+          import json, pathlib, re
+          metadata = json.loads(pathlib.Path('public-apk/latest.json').read_text())
+          certificate = pathlib.Path('certificate.txt').read_text()
+          digest = re.search(r'Signer #1 certificate SHA-256 digest: ([0-9a-f]{64})', certificate)
+          if digest is None or digest[1] != metadata['certificate_sha256']:
+              raise ValueError('Signing certificate does not match the verified APK')
+          PY
+      - name: Publish the public APK and deploy the website
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PUBLIC_TAG: ${{ steps.apk.outputs.tag }}
+        run: |
+          state="$(gh release view "$PUBLIC_TAG" --repo "$GH_REPO" --json isDraft --jq .isDraft 2>/dev/null || true)"
+          if [[ "$state" == false ]]; then
+            echo 'The verified public release already exists; its assets are preserved.'
+            gh workflow run pages.yml --repo "$GH_REPO" --ref main
+            exit 0
+          fi
+          if [[ -z "$state" ]]; then
+            gh release create "$PUBLIC_TAG" --repo "$GH_REPO" --target main --draft \
+              --title 'Sarathi Map signed Android APK' \
+              --notes 'Verified signed Android APK. The Android source and signing credentials remain private.'
+          fi
+          gh release upload "$PUBLIC_TAG" public-apk/* --repo "$GH_REPO" --clobber
+          current_tag="$(gh release view --repo "$GH_REPO" --json tagName --jq .tagName 2>/dev/null || true)"
+          latest=true
+          if [[ "$PUBLIC_TAG" =~ ^android-([0-9]+)-([0-9]+)$ ]]; then
+            candidate_number="${BASH_REMATCH[1]}"
+            candidate_attempt="${BASH_REMATCH[2]}"
+          else
+            exit 1
+          fi
+          if [[ "$current_tag" =~ ^android-([0-9]+)-([0-9]+)$ ]]; then
+            if (( BASH_REMATCH[1] > candidate_number || (BASH_REMATCH[1] == candidate_number && BASH_REMATCH[2] > candidate_attempt) )); then
+              latest=false
+            fi
+          fi
+          gh release edit "$PUBLIC_TAG" --repo "$GH_REPO" --draft=false --latest="$latest"
+          gh workflow run pages.yml --repo "$GH_REPO" --ref main

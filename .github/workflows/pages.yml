@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
     paths: ["site/**", ".github/workflows/pages.yml"]
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -24,6 +26,18 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
+      - name: Include latest signed APK in website assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p site/assets/downloads
+          release_tag="$(gh release view --repo "$GH_REPO" --json tagName --jq .tagName)"
+          gh release download "$release_tag" --repo "$GH_REPO" \
+            --pattern sarathi-map.apk --pattern SHA256SUMS.txt --pattern latest.json \
+            --dir site/assets/downloads
+          (cd site/assets/downloads && sha256sum --check SHA256SUMS.txt)
       - uses: actions/configure-pages@v5
       - name: Upload website files
         uses: actions/upload-pages-artifact@v3

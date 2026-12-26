@@ -4,9 +4,9 @@
 
 Public product website: https://sankdeveloper.github.io/SarathiMap-site/
 
-This repository contains only the product website, its public images and its
-GitHub Pages workflow. The Android app source, signing keys and credentials are
-not part of this repository.
+This repository contains the product website, public images and GitHub Pages
+workflow. Signed Android APKs are distributed as release assets. The Android app
+source, signing keys and credentials are not part of this repository.
 
 ## Preview
 
@@ -23,7 +23,18 @@ JavaScript. It loads no analytics, third-party fonts, live map tiles or AI SDKs.
 
 GitHub Pages is configured to use **GitHub Actions**. Push changes to `site/` on
 `main`, or run **Publish product website** manually. Only `site/` is uploaded as
-the Pages artifact. The Android app does not need to build for the website to deploy.
+the Pages artifact. Each deployment downloads the latest public signed APK,
+checksum and metadata into `site/assets/downloads/`, verifies its checksum, then
+deploys the complete site. The Android app does not need to rebuild for website changes.
+
+Publishing a new APK release in this repository also deploys the site automatically.
+The download button always points to:
+
+https://sankdeveloper.github.io/SarathiMap-site/assets/downloads/sarathi-map.apk
+
+The alternative download is a permanent public release-asset URL:
+
+https://github.com/sankdeveloper/SarathiMap-site/releases/latest/download/sarathi-map.apk
 
 The local copy in the private Android repository is under `website/`. This public
 repository mirrors that directory's contents, with `site/` and `.github/` at its root.
@@ -35,10 +46,20 @@ Maps comparison includes links to Google's current help pages and a review date.
 Keep those claims current as either product changes. Existing app screenshots are
 demonstrations using simulated trips; they are not promises of live traffic data.
 
-Android releases are currently private and have not been published for public
-download. The website states that repository access is required. When a public
-download channel is ready, update the release links and availability text in
-`site/index.html` and `site/privacy.html` together.
+The private Android project's **Publish public signed APK** workflow publishes only
+the signed APK, `SHA256SUMS.txt` and `latest.json` here after each successful
+**Build APKs** run. A fine-grained token restricted to this website repository
+with Contents: read/write is stored in the private repository as
+`SARATHI_SITE_PUBLISH_TOKEN`. It is never included in website files.
+
+APK binaries are not committed to Git: their size exceeds GitHub's normal file
+limit. The generated `site/assets/downloads/` directory is ignored by Git and is
+populated by the deployment workflow. Public releases retain older builds. Replaying
+an older Android build cannot replace a newer build as the public latest release.
+
+When previewing locally, the APK and metadata paths are populated only if you first
+download a public release into `site/assets/downloads/`. The page's alternative
+download link works without a local APK file.
 
 Images are Sarathi Map's existing brand and app screenshots. Map data in screenshots
 is © OpenStreetMap contributors; attribution is retained on the site and images.

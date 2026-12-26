@@ -320,6 +320,13 @@ p {
   width: 16px;
   height: 16px;
 }
+.download-section .download-verification {
+  font-size: 10px;
+  line-height: 1.9;
+}
+.download-verification a {
+  color: #c5e7a6;
+}
 .hero-visual {
   position: relative;
   display: flex;

@@ -65,3 +65,43 @@ document.querySelectorAll('a[href^="#source-"]').forEach((link) => {
 document.querySelectorAll("[data-year]").forEach((element) => {
   element.textContent = String(new Date().getFullYear());
 });
+
+// Metadata is served by this site alongside the APK; no private API or token is used.
+const downloadDetails = document.querySelector("[data-download-details]");
+if (downloadDetails) {
+  fetch(new URL("assets/downloads/latest.json", document.baseURI), {
+    cache: "no-cache",
+  })
+    .then((response) => {
+      if (!response.ok) throw new Error("Download metadata is unavailable");
+      return response.json();
+    })
+    .then((metadata) => {
+      if (
+        typeof metadata.build === "string" &&
+        Number.isFinite(metadata.bytes) &&
+        metadata.bytes > 0
+      ) {
+        const size = (metadata.bytes / 1024 / 1024).toFixed(1);
+        downloadDetails.textContent = `${metadata.build} · ${size} MB · Signed Android APK`;
+      }
+      if (
+        typeof metadata.sha256 === "string" &&
+        /^[0-9a-f]{64}$/i.test(metadata.sha256)
+      ) {
+        const downloadUrl = new URL(
+          "assets/downloads/sarathi-map.apk",
+          document.baseURI,
+        );
+        downloadUrl.searchParams.set("sha256", metadata.sha256);
+        document
+          .querySelectorAll('a[download="sarathi-map.apk"]')
+          .forEach((link) => {
+            link.href = downloadUrl.href;
+          });
+      }
+    })
+    .catch(() => {
+      // The fixed download and alternative download links work without metadata or JavaScript.
+    });
+}

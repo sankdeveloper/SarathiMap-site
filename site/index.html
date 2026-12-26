@@ -128,8 +128,11 @@
             on-device voice, and cloud AI only when you choose.
           </p>
           <div class="hero-actions">
-            <a class="button" href="#get-sarathi"
-              >Explore the Android app
+            <a
+              class="button"
+              href="assets/downloads/sarathi-map.apk"
+              download="sarathi-map.apk"
+              >Download signed APK
               <svg class="icon"><use href="#arrow" /></svg></a
             ><a class="text-link" href="#compare"
               >Why switch from Google Maps? <span aria-hidden="true">↗</span></a
@@ -742,10 +745,11 @@
               </svg>
             </summary>
             <p>
-              Release downloads are being prepared. The Android project is
-              currently private, so its GitHub release page requires repository
-              access. Public downloads will be linked here when available. No
-              Google Play listing is currently linked from this site.
+              Use the Download signed APK button below. It always links to the
+              latest successfully published Android build, with no GitHub
+              account or private-repository access required. You can also
+              download the same signed APK from the public website repository's
+              releases.
             </p>
           </details>
         </div>
@@ -765,9 +769,10 @@
           <div class="download-actions">
             <a
               class="button"
-              href="https://github.com/sankdeveloper/SarathiMap/releases"
-              ><svg class="icon"><use href="#download" /></svg> View Android
-              releases <svg class="icon"><use href="#external" /></svg></a
+              href="assets/downloads/sarathi-map.apk"
+              download="sarathi-map.apk"
+              ><svg class="icon"><use href="#download" /></svg> Download signed
+              APK <svg class="icon"><use href="#arrow" /></svg></a
             ><a
               class="text-link"
               href="https://github.com/sankdeveloper/SarathiMap-site/issues"
@@ -775,10 +780,24 @@
             >
           </div>
           <p class="download-status">
-            <span class="status-dot"></span> Preview project · Release downloads
-            are being prepared.<br /><span
-              >Current Android repository access is required to view its
-              releases.</span
+            <span class="status-dot"></span>
+            <span data-download-details
+              >Latest signed Android build · Android 8.0+</span
+            >
+            <br /><span
+              >No account needed. Updated after successful builds.</span
+            >
+          </p>
+          <p class="download-verification">
+            <a href="assets/downloads/SHA256SUMS.txt">Verify checksum</a>
+            <span aria-hidden="true"> · </span>
+            <a
+              href="https://github.com/sankdeveloper/SarathiMap-site/releases/latest/download/sarathi-map.apk"
+              >Alternative download</a
+            >
+            <span aria-hidden="true"> · </span>
+            <a href="https://github.com/sankdeveloper/SarathiMap-site/releases"
+              >Previous builds</a
             >
           </p>
         </div>
