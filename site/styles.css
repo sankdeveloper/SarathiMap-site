@@ -1917,3 +1917,15 @@ summary::-webkit-details-marker {
     transform: none;
   }
 }
+
+/* Experimental simulation preview */
+.simulation-showcase { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:48px; align-items:center; }
+.simulation-intro h2 { margin:.25em 0 .5em; }
+.simulation-intro > p { color:var(--muted); }
+.simulation-intro ul { padding-left:1.2em; display:grid; gap:12px; }
+.simulation-intro li::marker { color:var(--green); }
+.simulation-intro .simulation-note { font-size:.86rem; line-height:1.6; }
+.simulation-figure { margin:0; }
+.simulation-figure img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:20px; }
+.simulation-figure figcaption { color:var(--muted); font-size:.75rem; margin-top:10px; }
+@media (max-width: 760px) { .simulation-showcase { grid-template-columns:1fr; gap:24px; } }
